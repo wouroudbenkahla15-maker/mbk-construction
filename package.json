@@ -19,16 +19,17 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
-    "@next/swc-win32-x64-msvc": "^16.2.6",
     "@prisma/client": "^5.22.0",
     "@tailwindcss/postcss": "^4.3.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^25.9.1",
-    "@types/react": "^19.2.15",
-    "autoprefixer": "^10.5.0",
-    "bcryptjs": "^3.0.3",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "bcryptjs": "^2.4.3",
     "jsonwebtoken": "^9.0.3",
     "next": "^14.2.35",
     "postcss": "^8.5.15",
@@ -36,7 +37,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tailwindcss": "^4.3.0",
-    "typescript": "^6.0.3"
+    "typescript": "^5.0.0"
   },
   "devDependencies": {
     "tsx": "^4.22.3"
