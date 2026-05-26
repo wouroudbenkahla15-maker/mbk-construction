@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  email         String    @unique
+  password      String
+  nom           String
+  prenom        String
+  telephone     String
+  adresse       String
+  ville         String
+  codePostal    String
+  type          String    // "B2B" ou "B2C"
+  entreprise    String?
+  siret         String?
+  creditBalance Float     @default(0)
+  createdAt     DateTime  @default(now())
+  orders        Order[]
+  transactions  Transaction[]
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  nom         String
+  description String
+  icone       String
+  ordre       Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id          Int       @id @default(autoincrement())
+  nom         String
+  description String
+  prix        Float
+  unite       String    // "m³", "tonne", "sac", "unité"
+  stock       Int       @default(0)
+  image       String    @default("/placeholder.svg")
+  categoryId  Int
+  category    Category  @relation(fields: [categoryId], references: [id])
+  featured    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id])
+  date          DateTime    @default(now())
+  statut        String      @default("en_attente") // en_attente, confirmee, livraison, livree, annulee
+  total         Float
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantite  Int
+  prix      Float
+}
+
+model Transaction {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  montant     Float
+  type        String   // "credit" ou "debit"
+  description String
+  date        DateTime @default(now())
+}

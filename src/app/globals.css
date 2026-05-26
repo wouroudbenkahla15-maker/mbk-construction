@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c0392b;
+  --color-primary-dark: #a93226;
+  --color-secondary: #2c3e50;
+  --color-accent: #f39c12;
+  --color-accent-dark: #e67e22;
+  --color-bg-light: #f8f9fa;
+  --color-text-dark: #2d3436;
+  --color-text-muted: #636e72;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: var(--color-text-dark);
+}
+
+@layer base {
+  input, textarea, select {
+    @apply border rounded-lg px-4 py-2.5 w-full focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-lg font-semibold hover:bg-secondary/90 transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-accent-dark transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-secondary mb-4;
+  }
+  .section-subtitle {
+    @apply text-lg text-text-muted max-w-2xl mx-auto;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden;
+  }
+}
