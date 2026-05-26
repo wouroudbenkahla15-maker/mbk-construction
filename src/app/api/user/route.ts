@@ -27,6 +27,10 @@ export async function GET(request: Request) {
           items: { include: { product: { select: { nom: true } } } }
         }
       },
+      supplies: {
+        orderBy: { date: 'desc' },
+        take: 10
+      },
       transactions: { orderBy: { date: 'desc' }, take: 10 }
     }
   })

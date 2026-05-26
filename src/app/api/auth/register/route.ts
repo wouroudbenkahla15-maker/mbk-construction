@@ -16,7 +16,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Cet email est déjà utilisé' }, { status: 400 })
     }
 
-    if (type === 'B2B' && (!entreprise || !siret)) {
+    if ((type === 'B2B' || type === 'fournisseur') && (!entreprise || !siret)) {
       return NextResponse.json({ error: 'Les informations professionnelles sont requises' }, { status: 400 })
     }
 

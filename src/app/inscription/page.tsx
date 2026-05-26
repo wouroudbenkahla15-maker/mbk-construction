@@ -46,18 +46,24 @@ export default function RegisterPage() {
         </div>
 
         <div className="bg-white rounded-2xl shadow-sm p-8">
-          <div className="grid grid-cols-2 gap-4 mb-8">
+          <div className="grid grid-cols-3 gap-4 mb-8">
             <button onClick={() => setType('B2C')}
               className={`p-4 rounded-xl border-2 text-center transition-all ${type === 'B2C' ? 'border-accent bg-accent/5' : 'border-gray-200 hover:border-gray-300'}`}>
               <span className="text-2xl">🏡</span>
               <p className="font-semibold mt-1">Particulier</p>
-              <p className="text-sm text-text-muted">Pour vos projets personnels</p>
+              <p className="text-sm text-text-muted">Pour vos projets</p>
             </button>
             <button onClick={() => setType('B2B')}
               className={`p-4 rounded-xl border-2 text-center transition-all ${type === 'B2B' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-gray-300'}`}>
               <span className="text-2xl">🏢</span>
               <p className="font-semibold mt-1">Professionnel</p>
               <p className="text-sm text-text-muted">Pour votre entreprise</p>
+            </button>
+            <button onClick={() => setType('fournisseur')}
+              className={`p-4 rounded-xl border-2 text-center transition-all ${type === 'fournisseur' ? 'border-green-600 bg-green-50' : 'border-gray-200 hover:border-gray-300'}`}>
+              <span className="text-2xl">🚛</span>
+              <p className="font-semibold mt-1">Fournisseur</p>
+              <p className="text-sm text-text-muted">Pour approvisionner MBK</p>
             </button>
           </div>
 
@@ -104,8 +110,8 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {type === 'B2B' && (
-              <div className="p-4 bg-primary/5 rounded-xl border border-primary/20">
+            {(type === 'B2B' || type === 'fournisseur') && (
+              <div className={`p-4 rounded-xl border ${type === 'fournisseur' ? 'bg-green-50 border-green-200' : 'bg-primary/5 border-primary/20'}`}>
                 <h3 className="font-semibold text-secondary mb-3">Informations professionnelles</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -132,7 +138,7 @@ export default function RegisterPage() {
             </div>
 
             <button type="submit" disabled={loading} className="btn-primary w-full text-lg">
-              {loading ? 'Création...' : `Créer mon compte ${type === 'B2B' ? 'professionnel' : 'particulier'}`}
+              {loading ? 'Création...' : `Créer mon compte ${type === 'B2B' ? 'professionnel' : type === 'fournisseur' ? 'fournisseur' : 'particulier'}`}
             </button>
 
             <p className="text-center text-text-muted text-sm">

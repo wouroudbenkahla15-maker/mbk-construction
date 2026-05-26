@@ -12,6 +12,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!authLoading && !user) { router.push('/connexion'); return }
+    if (user && user.type === 'fournisseur') { router.push('/compte/fournisseur'); return }
     if (user) {
       const token = localStorage.getItem('token')
       fetch('/api/user', { headers: { Authorization: `Bearer ${token}` } })

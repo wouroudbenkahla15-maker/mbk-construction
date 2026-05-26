@@ -41,6 +41,36 @@ async function main() {
     }
   })
 
+  const fournisseur = await prisma.user.upsert({
+    where: { email: 'fournisseur@test.fr' },
+    update: {},
+    create: {
+      email: 'fournisseur@test.fr',
+      password,
+      nom: 'Matériaux',
+      prenom: 'Karim',
+      telephone: '+33 7 98 76 54 32',
+      adresse: '789 Zone Industrielle',
+      ville: 'Saint-Denis',
+      codePostal: '93200',
+      type: 'fournisseur',
+      entreprise: 'Carrières du Nord SAS',
+      siret: '98765432101234',
+      creditBalance: 15000,
+    }
+  })
+
+  await prisma.supply.deleteMany({ where: { fournisseurId: fournisseur.id } })
+
+  await prisma.supply.createMany({
+    data: [
+      { fournisseurId: fournisseur.id, montant: 4500, statut: 'paye', description: 'Livraison sable 0/4 - Chantier Rue de Paris', materiau: 'Sable 0/4', quantite: 120, unite: 'tonnes', reference: 'LIV-2024-001' },
+      { fournisseurId: fournisseur.id, montant: 3200, statut: 'paye', description: 'Livraison gravier 10/20 - Chantier ZAC Nord', materiau: 'Gravier 10/20', quantite: 80, unite: 'tonnes', reference: 'LIV-2024-002' },
+      { fournisseurId: fournisseur.id, montant: 6800, statut: 'recu', description: 'Livraison ciment CEM II - Dépot principal', materiau: 'Ciment CEM II 32.5R', quantite: 200, unite: 'sacs', reference: 'LIV-2024-003' },
+      { fournisseurId: fournisseur.id, montant: 2100, statut: 'en_attente', description: 'Livraison parpaings - Chantier École Marcel', materiau: 'Parpaing 20x20x50', quantite: 800, unite: 'unités', reference: 'LIV-2024-004' },
+    ]
+  })
+
   const categories = [
     { nom: 'Granulats', description: 'Sable, gravier, concassé pour tous vos travaux', icone: '⛰️', ordre: 1 },
     { nom: 'Ciments & Liants', description: 'Ciment, chaux, plâtre pour maçonnerie', icone: '🏗️', ordre: 2 },
